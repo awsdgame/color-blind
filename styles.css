@@ -1,33 +1,195 @@
-  body {
-      font-family: sans-serif;
+:root {
+      --primary: #4a6fa5;
+      --secondary: #ff9f1c;
+      --background: #1a1a2e;
+      --text: #e6e6e6;
+      --correct: #2ecc71;
+      --wrong: #e74c3c;
+      --transition: all 0.3s ease;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       margin: 0;
-      padding: 0;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 100vh;
-      background: #111;
-      color: white;
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
+      text-align: center;
     }
+    
+    header {
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+    
     h1 {
-      margin-bottom: 20px;
+      margin: 0 0 0.5rem;
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
+    
+    .description {
+      margin-bottom: 1.5rem;
+      opacity: 0.8;
+      line-height: 1.5;
+    }
+    
+    #game-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    
     #grid {
       display: grid;
-      gap: 6px;
+      gap: 8px;
+      margin-bottom: 1.5rem;
+      perspective: 1000px;
     }
+    
     .tile {
-      width: 40px;
-      height: 40px;
-      border-radius: 6px;
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: transform 0.2s;
+      transition: var(--transition);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
     }
+    
+    .tile::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.1);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    
     .tile:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+    
+    .tile:hover::after {
+      opacity: 1;
+    }
+    
+    #stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+    }
+    
+    .stat {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      min-width: 100px;
+    }
+    
+    .stat-value {
+      font-weight: bold;
+      color: var(--secondary);
+    }
+    
+    #feedback {
+      min-height: 2rem;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      transition: var(--transition);
+    }
+    
+    .correct {
+      color: var(--correct);
       transform: scale(1.1);
     }
-    #score {
-      margin-top: 20px;
-      font-size: 1.2em;
+    
+    .wrong {
+      color: var(--wrong);
+      animation: shake 0.5s;
+    }
+    
+    #controls {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    button {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 50px;
+      background: var(--primary);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    button:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    button:active {
+      transform: translateY(0);
+    }
+    
+    #color-blind-selector {
+      margin-top: 1rem;
+      padding: 0.5rem;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    #difficulty {
+      margin-top: 1rem;
+      width: 200px;
+    }
+    
+    #difficulty-label {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    @media (max-width: 600px) {
+      .tile {
+        width: 50px;
+        height: 50px;
+      }
+      
+      #stats {
+        flex-direction: column;
+        gap: 1rem;
+      }
     }
